@@ -1,0 +1,381 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Feliz 14 de Febrero Shirley</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, cursive;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            cursor: pointer;
+            position: relative;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            /* FONDO ESPACIO COMPLETO */
+            background: radial-gradient(circle at top left, #0b001a, #000022, #000000);
+        }
+
+        /* ESTRELLAS DE FONDO */
+        .estrella-fondo {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: parpadear infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes parpadear {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        /* PLANETAS */
+        .planeta {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .planeta-1 {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #ff9933, #cc6600);
+            box-shadow: 0 0 20px rgba(255,153,51,0.5);
+            top: 10%;
+            right: 5%;
+            animation: moverPlaneta 30s linear infinite;
+        }
+
+        .planeta-2 {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #3399ff, #003366);
+            box-shadow: 0 0 15px rgba(51,153,255,0.5);
+            bottom: 10%;
+            left: 5%;
+            animation: moverPlaneta 45s linear infinite;
+        }
+
+        @keyframes moverPlaneta {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-100px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* TÍTULO */
+        h1 {
+            color: #ffd700;
+            font-size: 2rem;
+            text-align: center;
+            text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700;
+            margin: 20px 0;
+            z-index: 10;
+        }
+
+        /* TULIPANES */
+        .jardin-tulipanes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+            z-index: 5;
+        }
+
+        .tulipan {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .tallo {
+            width: 8px;
+            height: 120px;
+            background: linear-gradient(#2d6a4f, #52b788);
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+
+        .hoja {
+            width: 25px;
+            height: 15px;
+            background: #52b788;
+            border-radius: 50% 0 50% 0;
+            position: absolute;
+            left: -15px;
+            top: 60px;
+            transform: rotate(-30deg);
+        }
+
+        .flor {
+            width: 50px;
+            height: 60px;
+            position: relative;
+            top: -10px;
+            margin: 0 auto;
+        }
+
+        .petalo {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .petalo-1 { top: 0; left: 10px; width: 30px; height: 40px; }
+        .petalo-2 { top: 10px; left: 0; width: 30px; height: 40px; }
+        .petalo-3 { top: 10px; right: 0; width: 30px; height: 40px; }
+        .centro {
+            position: absolute;
+            top: 20px;
+            left: 15px;
+            width: 20px;
+            height: 20px;
+            background: #f1faee;
+            border-radius: 50%;
+        }
+
+        .tulipan.morado .petalo { background: linear-gradient(#e0aaff, #9d4edd); }
+        .tulipan.rosa .petalo { background: linear-gradient(#ff758f, #d90429); }
+        .tulipan.amarillo .petalo { background: linear-gradient(#ffd60a, #ffb703); }
+        .tulipan.rojo .petalo { background: linear-gradient(#d90429, #9e2a2b); }
+
+        /* BOTONES */
+        .contenedor-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            z-index: 5;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+            z-index: 10;
+        }
+
+        .te-amo { background: #ff0066; }
+        .cielo { background: #00ccff; }
+        .mi-vida { background: #ffcc00; }
+        .mi-nina { background: #33cc33; }
+        .preciosa { background: #cc66ff; }
+
+        /* MENSAJE */
+        #mensaje-love {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* ELEMENTOS FLOTANTES */
+        .elemento-flotante {
+            position: absolute;
+            font-size: 20px;
+            opacity: 1;
+            animation: flotar 5s ease-in-out forwards;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-50vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>💕 Feliz 14 de Febrero Shirley 💕</h1>
+
+    <div class="jardin-tulipanes">
+        <div class="tulipan morado">
+            <div class="tallo"></div>
+            <div class="hoja"></div>
+            <div class="flor">
+                <div class="petalo petalo-1"></div>
+                <div class="petalo petalo-2"></div>
+                <div class="petalo petalo-3"></div>
+                <div class="centro"></div>
+            </div>
+        </div>
+        <div class="tulipan rosa">
+            <div class="tallo"></div>
+            <div class="hoja"></div>
+            <div class="flor">
+                <div class="petalo petalo-1"></div>
+                <div class="petalo petalo-2"></div>
+                <div class="petalo petalo-3"></div>
+                <div class="centro"></div>
+            </div>
+        </div>
+        <div class="tulipan amarillo">
+            <div class="tallo"></div>
+            <div class="hoja"></div>
+            <div class="flor">
+                <div class="petalo petalo-1"></div>
+                <div class="petalo petalo-2"></div>
+                <div class="petalo petalo-3"></div>
+                <div class="centro"></div>
+            </div>
+        </div>
+        <div class="tulipan rojo">
+            <div class="tallo"></div>
+            <div class="hoja"></div>
+            <div class="flor">
+                <div class="petalo petalo-1"></div>
+                <div class="petalo petalo-2"></div>
+                <div class="petalo petalo-3"></div>
+                <div class="centro"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contenedor-botones">
+        <button class="te-amo">Te Amo</button>
+        <button class="cielo">Mi Cielo</button>
+        <button class="mi-vida">Mi Vida</button>
+        <button class="mi-nina">Mi Niña</button>
+        <button class="preciosa">Preciosa</button>
+    </div>
+
+    <div id="mensaje-love">Toca cualquier parte o un botón...</div>
+
+    <!-- PLANETAS -->
+    <div class="planeta planeta-1"></div>
+    <div class="planeta planeta-2"></div>
+
+    <script>
+        // CREAR ESTRELLAS DE FONDO AL CARGAR
+        function crearEstrellasFondo() {
+            for(let i = 0; i < 200; i++) {
+                const estrella = document.createElement('div');
+                estrella.classList.add('estrella-fondo');
+                estrella.style.left = Math.random() * 100 + '%';
+                estrella.style.top = Math.random() * 100 + '%';
+                estrella.style.width = (Math.random() * 2 + 1) + 'px';
+                estrella.style.height = estrella.style.width;
+                estrella.style.animationDuration = (Math.random() * 5 + 2) + 's';
+                document.body.appendChild(estrella);
+            }
+        }
+
+        // CREAR ELEMENTOS FLOTANTES
+        function crearElementosFlotantes(event) {
+            const elementos = ['❤️', '💖', '💗', '💋', '💘', '✨', '🌟'];
+            for(let i = 0; i < 15; i++) {
+                const elem = document.createElement('div');
+                elem.classList.add('elemento-flotante');
+                elem.textContent = elementos[Math.floor(Math.random() * elementos.length)];
+                elem.style.left = (event.clientX + (Math.random() - 0.5) * 200) + 'px';
+                elem.style.top = (event.clientY + (Math.random() - 0.5) * 100) + 'px';
+                elem.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                document.body.appendChild(elem);
+                setTimeout(() => elem.remove(), 5000);
+            }
+        }
+
+        // MENSAJES
+        const mensajes = {
+            "te-amo": [
+                "Te amo con todo mi corazón. ❤️",
+                "Mi amor por ti es infinito. 💕",
+                "Eres mi universo entero. ✨"
+            ],
+            "cielo": [
+                "Mi cielo hermoso, te adoro. 💙",
+                "Eres mi estrella brillante. ✨",
+                "Cielo mío, eres todo para mí. 🤍"
+            ],
+            "mi-vida": [
+                "Mi vida es contigo. 💗",
+                "Eres mi razón de ser. 🌟",
+                "Sin ti no soy nada. 🤗"
+            ],
+            "mi-nina": [
+                "Mi niña preciosa. 💖",
+                "Te cuidaré siempre. 👑",
+                "Eres mi felicidad. 💋"
+            ],
+            "preciosa": [
+                "Preciosa mía, te amo. 💜",
+                "Eres única en el mundo. 🌸",
+                "Gracias por existir. 🙏"
+            ],
+            "morado": [
+                "Mis mejores deseos para ti. 💜",
+                "Siempre estaré contigo. ✨",
+                "Te quiero mucho. 🤍"
+            ],
+            "rosa": [
+                "Eres importante para mí. 💗",
+                "Tu ternura es inolvidable. 🌸",
+                "Te quiero mucho. 😊"
+            ],
+            "amarillo": [
+                "Tu sonrisa ilumina mis días. 💛",
+                "Eres mi sol. ☀️",
+                "Que la alegría te acompañe. 🎈"
+            ],
+            "rojo": [
+                "Nuestro amor es verdadero. ❤️",
+                "Nunca te olvidaré. 📖",
+                "Eres mi pasión. 💋"
+            ]
+        };
+
+        const mensajeContenedor = document.getElementById('mensaje-love');
+
+        // EVENTO PANTALLA COMPLETA
+        document.body.addEventListener('click', crearElementosFlotantes);
+
+        // EVENTOS BOTONES
+        document.querySelectorAll('button').forEach(boton => {
+            boton.addEventListener('click', function(e) {
+                const nombreBoton = this.classList[0];
+                const lista = mensajes[nombreBoton];
+                mensajeContenedor.textContent = lista[Math.floor(Math.random() * lista.length)];
+                mensajeContenedor.style.color = getComputedStyle(this).backgroundColor;
+            });
+        });
+
+        // EVENTOS TULIPANES
+        document.querySelectorAll('.tulipan').forEach(tulipan => {
+            tulipan.addEventListener('click', function(e) {
+                const color = this.classList[1];
+                const lista = mensajes[color];
+                mensajeContenedor.textContent = lista[Math.floor(Math.random() * lista.length)];
+                mensajeContenedor.style.color = getComputedStyle(this.querySelector('.petalo')).backgroundColor;
+            });
+        });
+
+        // INICIAR ESTRELLAS DE FONDO
+        window.onload = crearEstrellasFondo;
+    </script>
+</body>
+</html>
